@@ -373,6 +373,42 @@ h1 span {
   font-weight: 500;
 }
 
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 15px;
+  margin-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+}
+
+.balance-grid div {
+  display: grid;
+  gap: 5px;
+}
+
+.balance-grid span,
+.balance-placeholder {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.balance-grid strong {
+  color: #f0f3e9;
+  font: 15px var(--mono);
+}
+
+.balance-placeholder {
+  margin: 15px 0 0;
+}
+
+.privacy-note {
+  margin: 12px 0 0;
+  color: #859083;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
 .connect-card {
   min-height: 235px;
 }
@@ -486,6 +522,28 @@ textarea {
 
 textarea::placeholder {
   color: #69736a;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 39px;
+  margin: 0 0 13px;
+  padding: 9px 10px;
+  border: 1px solid #3a453c;
+  border-radius: 7px;
+  outline: none;
+  color: #e8ede2;
+  background: #131814;
+  font: 11px/1.5 var(--mono);
+}
+
+.text-input::placeholder {
+  color: #69736a;
+}
+
+.fee-select {
+  width: 100%;
+  margin-bottom: 5px;
 }
 
 .restore-area textarea {
@@ -668,6 +726,93 @@ textarea::placeholder {
 
 .notice-success .button {
   margin-right: 6px;
+}
+
+.send-review {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid #625338;
+  border-radius: 8px;
+  background: #211f1a;
+}
+
+.send-review-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+  color: #aab4a8;
+  font-size: 10px;
+}
+
+.send-review-row code {
+  max-width: 67%;
+  overflow-wrap: anywhere;
+  color: #d7ddcf;
+  font: 10px/1.5 var(--mono);
+  text-align: right;
+}
+
+.send-review-row strong {
+  color: #eff2e8;
+  font: 10px var(--mono);
+  text-align: right;
+}
+
+.send-review > .confirm-check {
+  margin: 10px 0;
+  font-size: 10px;
+}
+
+.send-review > .helper {
+  margin: 8px 0;
+}
+
+.activity-card h2 {
+  margin-top: 6px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+  color: #e4e9df;
+  text-decoration: none;
+}
+
+.activity-row:hover .activity-direction {
+  color: var(--lime);
+}
+
+.activity-direction {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.activity-direction small {
+  color: #849083;
+  font-size: 9px;
+}
+
+.activity-row strong {
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+
+.amount-positive {
+  color: var(--lime);
+}
+
+.empty-activity {
+  margin: 0;
+  color: #8c9788;
+  font-size: 11px;
 }
 
 .message-card textarea {

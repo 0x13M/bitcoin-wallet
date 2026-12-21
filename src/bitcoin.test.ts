@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { networks, payments, Psbt, Transaction } from 'bitcoinjs-lib'
 import {
+  createLocalSpendPsbt,
   createLocalWallet,
+  selectLocalSpendPlan,
+  signAndFinalizeLocalPsbt,
   signPsbtWithLocalWallet,
   summarizePsbt,
 } from './bitcoin'
@@ -65,6 +68,50 @@ describe('PSBT review and signing', () => {
       outputs: [{ address: 'tb1q6rz28mcfaxtmd6v789l9rrlrusdprr9pqcpvkl', sats: 90_000 }],
       inputCount: 1,
       feeSats: 10_000,
+    })
+  })
+
+  describe('local transaction creation', () => {
+    it('builds a fee-quoted transaction and finalizes a wallet signature', async () => {
+      const wallet = await createLocalWallet(mnemonic, 'testnet')
+      const funding = new Transaction()
+      funding.addInput(new Uint8Array(32).fill(3), 0)
+      funding.addOutput(
+        payments.p2wpkh({ pubkey: wallet.keyPair.publicKey, network: networks.testnet }).output!,
+        100_000n,
+      )
+      const utxo = {
+        txid: funding.getId(),
+        vout: 0,
+        value: 100_000,
+        rawTransactionHex: funding.toHex(),
+      }
+      const plan = selectLocalSpendPlan(
+        wallet.address,
+        wallet.address,
+        90_000,
+        1,
+        [utxo],
+        'testnet',
+      )
+      const psbt = createLocalSpendPsbt(wallet, plan, [utxo], 'testnet')
+      const summary = summarizePsbt(psbt, 'testnet')
+      const transactionHex = signAndFinalizeLocalPsbt(psbt, 'testnet', wallet)
+      const transaction = Transaction.fromHex(transactionHex)
+
+      expect(plan.feeSats).toBe(141)
+      expect(plan.changeSats).toBe(9_859)
+      expect(summary.feeSats).toBe(141)
+      expect(transaction.outs).toHaveLength(2)
+      expect(transaction.ins).toHaveLength(1)
+    })
+
+    it('refuses to create a spend with insufficient confirmed funds', async () => {
+      const wallet = await createLocalWallet(mnemonic, 'testnet')
+
+      expect(() =>
+        selectLocalSpendPlan(wallet.address, wallet.address, 100_000, 10, [], 'testnet'),
+      ).toThrow('Insufficient confirmed bitcoin to cover the amount and network fee.')
     })
   })
 
