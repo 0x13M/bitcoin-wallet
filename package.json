@@ -1,0 +1,24 @@
+{
+  "name": "lobster-bitcoin-wallet",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bitcoinerlab/secp256k1": "^2.0.0",
+    "@scure/bip39": "^2.5.0",
+    "bip32": "^5.0.1",
+    "bitcoinjs-lib": "^7.0.5",
+    "ecpair": "^3.0.2"
+  },
+  "devDependencies": {
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
